@@ -1,17 +1,16 @@
-
 <?php
 
+function letraRandom($esMayus=true)
+{
+    if ($esMayus) {
+        $letra = rand(65, 90);
+    } else {
+        $letra = rand(97, 122);
+    }
 
-$esMayus = true;
-if ($esMayus) {
-    $letra = rand(65, 90);
-} else {
-    $letra = rand(97, 122);
+    return chr($letra);
 }
 
-echo chr( $letra);
-
-
-
+echo letraRandom(false);
 
 ?>
