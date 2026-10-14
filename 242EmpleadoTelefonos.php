@@ -6,7 +6,7 @@ class Empleado
     public string $apellido;
 
     public int $sueldo;
-    private const telefonos = ["",""];
+    private  $telefonos = [];
 
     public function __construct(string $nombre, string $apellido, int $sueldo)
     {
@@ -64,9 +64,15 @@ class Empleado
         }
     }
     public function anadirTelefono(int $telefono) : void {
-
+        array_push($this->telefonos,$telefono);
+    }
+    public function listarTelefonos(): string {
+        return implode(",",$this->telefonos);
     }
 
+    public function vaciarTelefonos(): void{
+        $telefonos=[];
+    }
     public function __toString()
     {
         return "me llamo " . $this->nombre . "" . $this->apellido . "" . $this->sueldo . "";
