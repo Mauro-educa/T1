@@ -1,0 +1,74 @@
+<?php
+
+class Empleado
+{
+
+    public string $nombre;
+    public string $apellido;
+
+    public int $sueldo;
+
+    public function __construct(string $nombre, string $apellido, int $sueldo)
+    {
+        $this->nombre = $nombre;
+        $this->apellido = $apellido;
+        $this->sueldo = $sueldo;
+
+    }
+
+    public function setNombre(string $nom)
+    {
+        $this->nombre = ucwords($nom);
+    }
+    public function setApellido(string $ape)
+    {
+        $this->apellido = ucwords($ape);
+    }
+    public function setSueldo(int $suel)
+    {
+        $this->sueldo = $suel;
+
+    }
+
+
+    public function getNombre()
+    {
+
+        return ucwords($this->nombre);
+    }
+    public function getApellido()
+    {
+
+        return ucwords($this->apellido);
+    }
+
+    public function getSueldo()
+    {
+        return $this->sueldo;
+    }
+
+    public function getDatosCompleto(): string
+    {
+        return $this->nombre . " " . $this->apellido . " " . $this->sueldo . "";
+    }
+    public function imprimirNombreCompleto()
+    {
+        echo "me llamo " . $this->nombre . "" . $this->apellido . "";
+    }
+    public function debePagarImpuestos(): bool
+    {
+        if ($this->sueldo > 1500) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public function __toString()
+    {
+        return "me llamo " . $this->nombre . "" . $this->apellido . "" . $this->sueldo . "";
+    }
+
+}
+
+?>
