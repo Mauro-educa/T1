@@ -7,12 +7,16 @@ class Empleado
 
     public int $sueldo;
     public $telefonos = [];
-    public int $sueldo_tope = 1200;
-    public function __construct(string $nombre, string $apellido, int $sueldo = 1000)
+
+    public $fNacimiento = Date() ; 
+    
+    public static int $sueldo_tope = 1200;
+    public function __construct(string $nombre, string $apellido, int $sueldo = 1000 , $fNacimiento )
     {
         $this->nombre = $nombre;
         $this->apellido = $apellido;
         $this->sueldo = $sueldo;
+        $this->fNacimiento = $fNacimiento;
 
     }
 
@@ -91,7 +95,10 @@ class Empleado
     {
         return "me llamo " . $this->nombre . "" . $this->apellido . "" . $this->sueldo . "";
     }
-
+    public function edad()
+    {
+        return "me llamo " . $this->nombre . "" . $this->apellido . "" . $this->sueldo . "";
+    }
 }
 
 ?>

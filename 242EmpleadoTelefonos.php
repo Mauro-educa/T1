@@ -6,7 +6,7 @@ class Empleado
     public string $apellido;
 
     public int $sueldo;
-    private  $telefonos = [];
+    private  array $telefonos = [];
 
     public function __construct(string $nombre, string $apellido, int $sueldo)
     {
@@ -71,7 +71,7 @@ class Empleado
     }
 
     public function vaciarTelefonos(): void{
-        $telefonos=[];
+        $this->telefonos=[];
     }
     public function __toString()
     {

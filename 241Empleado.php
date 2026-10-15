@@ -15,7 +15,11 @@ class Empleado
         $this->sueldo = $sueldo;
 
     }
-
+    /**
+     * Summary of setNombre
+     * @param string $nom
+     * @return void
+     */
     public function setNombre(string $nom)
     {
         $this->nombre = ucwords($nom);

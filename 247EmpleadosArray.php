@@ -1,7 +1,6 @@
 <?php
 include_once "245EmpleadoSueldo.php";
 
-
 $persona1 = new Empleado("pepe", "garcia", 1000);
 $persona1->anadirTelefono(9333839);
 $persona1->anadirTelefono(912345678);
@@ -10,7 +9,6 @@ $persona2->anadirTelefono(67730039);
 $persona3 = new Empleado("lionel", "messi", 57000);
 
 $arrayPersonas=[$persona1,$persona2,$persona3];
-
 
 echo "<table border='1'>";
 
