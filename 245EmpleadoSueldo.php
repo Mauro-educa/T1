@@ -8,10 +8,10 @@ class Empleado
     public int $sueldo;
     public $telefonos = [];
 
-    public $fNacimiento = Date() ; 
-    
+    public $fNacimiento = Date();
+
     public static int $sueldo_tope = 1200;
-    public function __construct(string $nombre, string $apellido, int $sueldo = 1000 , $fNacimiento )
+    public function __construct(string $nombre, string $apellido, int $sueldo = 1000, $fNacimiento)
     {
         $this->nombre = $nombre;
         $this->apellido = $apellido;
@@ -54,8 +54,8 @@ class Empleado
 
     public function getSueldo()
     {
-        
-        $sueldo_tope = $this->sueldo  / 2;
+
+        $sueldo_tope = $this->sueldo / 2;
         if ($sueldo_tope > 500) {
             echo "debe pagar impuestos";
         }
@@ -97,6 +97,9 @@ class Empleado
     }
     public function edad()
     {
+        $fecha1 = new DateTime('2011-01-01');
+        $fecha2 = new DateTime('2011-05-03');
+        $intervalo = $fecha1->diff($fecha2);
         return "me llamo " . $this->nombre . "" . $this->apellido . "" . $this->sueldo . "";
     }
 }
