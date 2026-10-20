@@ -8,10 +8,10 @@ class Empleado
     public int $sueldo;
     public $telefonos = [];
 
-    public $fNacimiento = Date();
+    public DateTime $fNacimiento;
 
     public static int $sueldo_tope = 1200;
-    public function __construct(string $nombre, string $apellido, int $sueldo = 1000, $fNacimiento)
+    public function __construct(string $nombre, string $apellido, int $sueldo = 1000,  DateTime $fNacimiento = new DateTime("2000-01-01") )
     {
         $this->nombre = $nombre;
         $this->apellido = $apellido;
@@ -39,6 +39,12 @@ class Empleado
         $this->sueldo = $suel;
 
     }
+        public function setFNacimiento($fNac)
+    {
+       
+        $this->fNacimiento = $fNac;
+
+    }
 
 
     public function getNombre()
@@ -61,6 +67,14 @@ class Empleado
         }
         return $this->sueldo;
     }
+
+        public function getFNacimiento()
+    {
+
+
+        return $this->fNacimiento;
+    }
+
 
     public function getDatosCompleto(): string
     {
@@ -97,10 +111,10 @@ class Empleado
     }
     public function edad()
     {
-        $fecha1 = new DateTime('2011-01-01');
-        $fecha2 = new DateTime('2011-05-03');
-        $intervalo = $fecha1->diff($fecha2);
-        return "me llamo " . $this->nombre . "" . $this->apellido . "" . $this->sueldo . "";
+        $fecha1 = new DateTime("now");
+     
+        $intervalo = $this->fNacimiento ->diff($fecha1);
+        return "tiene  " .$intervalo ->y . " años";
     }
 }
 
