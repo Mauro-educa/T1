@@ -1,15 +1,15 @@
 <?php
 class Empleado
 {
-
+ 
     public string $nombre;
     public string $apellido;
-
+ 
     public int $sueldo;
     public $telefonos = [];
 
-    public DateTime $fNacimiento;
-
+    public $fNacimiento = Date() ; 
+    
     public static int $sueldo_tope = 1200;
     public function __construct(string $nombre, string $apellido, int $sueldo = 1000,  DateTime $fNacimiento = new DateTime("2000-01-01") )
     {
@@ -17,11 +17,11 @@ class Empleado
         $this->apellido = $apellido;
         $this->sueldo = $sueldo;
         $this->fNacimiento = $fNacimiento;
-
+ 
     }
-
-
-
+ 
+ 
+ 
     public function setNombre(string $nom)
     {
         $this->nombre = ucwords($nom);
@@ -39,42 +39,28 @@ class Empleado
         $this->sueldo = $suel;
 
     }
-        public function setFNacimiento($fNac)
-    {
-       
-        $this->fNacimiento = $fNac;
-
-    }
-
-
+ 
+ 
     public function getNombre()
     {
-
+ 
         return ucwords($this->nombre);
     }
     public function getApellido()
     {
-
+ 
         return ucwords($this->apellido);
     }
-
+ 
     public function getSueldo()
     {
-
-        $sueldo_tope = $this->sueldo / 2;
+        
+        $sueldo_tope = $this->sueldo  / 2;
         if ($sueldo_tope > 500) {
             echo "debe pagar impuestos";
         }
         return $this->sueldo;
     }
-
-        public function getFNacimiento()
-    {
-
-
-        return $this->fNacimiento;
-    }
-
 
     public function getDatosCompleto(): string
     {
@@ -100,7 +86,7 @@ class Empleado
     {
         return implode(",", $this->telefonos);
     }
-
+ 
     public function vaciarTelefonos(): void
     {
         $telefonos = [];
@@ -117,5 +103,5 @@ class Empleado
         return "tiene  " .$intervalo ->y . " años";
     }
 }
-
+ 
 ?>
