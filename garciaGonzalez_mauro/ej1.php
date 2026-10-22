@@ -15,9 +15,7 @@ h1(" <h1> esto es una cadena </h1>");
 
 function p($cadena)
 {
-
     return "<p>" . $cadena . "</p>";
-
 }
 
 function letraDni($cadena):string

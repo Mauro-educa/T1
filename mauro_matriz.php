@@ -22,7 +22,6 @@
 <?php
 
 $filas = $_POST["filas"];
-$valor = 1;
 $arrayMatriz = [[], []];
 
 echo "<table border='1'>";
