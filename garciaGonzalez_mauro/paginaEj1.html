@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>
+        titulo
+    </title>
+    <meta charset="UTF-8" />
+</head>
+
+<body>
+    <form action="validaciones.php" method="POST">
+        <label for="nombre">nombre: </label><br>
+        <input type="text" name="nombre" id="nombre"><br>
+
+        <label for="apellidos">apellidos: </label><br>
+        <input type="text" name="apellidos" id="apellidos"><br>
+
+        <label for="fecha">fecha: </label><br>
+        <input type="date" name="fecha" id="fecha"><br>
+
+        <label for="dni">dni: </label><br>
+        <input type="text" name="dni" id="dni"><br>
+
+        <label for="asignaturas">asignaturas:</label>
+        <select id="asignaturas" name="asignaturas">
+            <option value="cliente">cliente</option>
+            <option value="servidor" selected>servidor</option>
+            <option value="interfaces">interfaces</option>
+            <option value="despliegue">despliegue</option>
+        </select>
+
+        <label for="correo">correo: </label><br>
+        <input type="email" name="correo" id="correo"><br>
+
+        <input type="submit" value="enviar">
+
+    </form>
+</body>
+
+</html>
