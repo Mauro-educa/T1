@@ -14,6 +14,11 @@ class Samuel
         $this->nota = $nota;
     }
 
+    public static function construirDefecto(string $asignatura, int $nota):self
+    {
+        return new self($asignatura,$nota);
+    }
+
     function setAsignatura($asi)
     {
         $this->asignatura = $asi;

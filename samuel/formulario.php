@@ -52,12 +52,8 @@ if (isset($_POST["nombre"])) {
     <form action="formulario.php" method="POST">
 
         <label for="nombre">Alfabético: </label>
-
-        <input type="text" name="nombre" id="nombre" placeholder="Nombre" value="<?php $nombre; ?>">
-
-        <span style="color: red;">
-            <?php echo $resultadoNombre; ?>
-        </span>
+        <input type="text" name="nombre" id="nombre" placeholder="Nombre">
+     <br>
 
         <br>
         <label for="nombre2">Alfabético opcional: </label>
