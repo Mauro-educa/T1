@@ -1,39 +1,100 @@
+<?php
+include_once("libreriaValidaciones.php");
+
+$nombre = "";
+$resultadoNombre = "";
+
+
+if (isset($_POST["nombre"])) {
+
+    $nombre = $_POST["nombre"];
+    $resultadoNombre = validarNombre($nombre);
+    $nombre2 = $_POST["nombre2"];
+    $resultadoNombre2 = validarNombre2($nombre2);
+
+    $apellido = $_POST["apellido"];
+    $resultadoApellido = validarApellido($apellido);
+    $apellido2 = $_POST["apellido2"];
+    $resultadoApellido2 = validarApellido2($apellido2);
+
+    $fecha = $_POST["fecha"];
+    $resultadoFecha = validarFecha($fecha);
+    $fecha2 = $_POST["fecha2"];
+    $resultadoFecha2 = validarFecha2($fecha2);
+
+    $checkbox= [];
+    array_push($checkbox  ,$_POST["option1"],$_POST["option2"],$_POST["option3"],$_POST["option4"],$_POST["option5"]);
+
+    $resultadoCheckBox = validarCheckBox($checkbox);
+
+    $telefono = $_POST["telefono"];
+    $resultadoTelefono = validarTelefono($telefono);
+
+    $email = $_POST["email"];
+    $resultadoEmail = validarEmail($email);
+
+    $contrasena = $_POST["contrasena"];
+    $resultadoContrasena = validarContrasena($contrasena);
+
+}
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
-    <title>
-        titulo
-    </title>
-    <meta charset="UTF-8" />
+    <title>Formulario</title>
+    <meta charset="UTF-8">
 </head>
 
 <body>
-    <?php
-    ?>
-    <form action="libreriaValidaciones.php" method="POST">
+
+    <form action="formulario.php" method="POST">
+
         <label for="nombre">Alfabético: </label>
-        <input type="text" name="nombre" id="nombre" placeholder="Nombre">
-     <br>
+
+        <input type="text" name="nombre" id="nombre" placeholder="Nombre" value="<?php $nombre; ?>">
+
+        <span style="color: red;">
+            <?php echo $resultadoNombre; ?>
+        </span>
 
         <br>
         <label for="nombre2">Alfabético opcional: </label>
-        <input type="text" name="nombre2" id="nombre2" placeholder="Nombre"><br>
-        <br>
+        <input type="text" name="nombre2" id="nombre2" placeholder="Nombre">
+        <span style="color: red;">
+            <?php echo $resultadoNombre2; ?>
+        </span>
+        <br><br>
         <label for="apellido">Alfanumérico: </label>
         <input type="text" name="apellido" id="apellido" placeholder="Apellido"><br>
+        <span style="color: red;">
+            <?php echo $resultadoApellido; ?>
+        </span>
         <br>
         <label for="apellido2">Alfanumérico opcional: </label>
-        <input type="text" name="apellido2" id="apellido2" placeholder="Apellido"><br>
+        <input type="text" name="apellido2" id="apellido2" placeholder="Apellido">
+          <span style="color: red;">
+            <?php echo $resultadoApellido2; ?>
+        </span><br>
         <br>
         <label for="fecha">Fecha:</label>
-        <input type="date" name="fecha" id="fecha"><br>
+        <input type="date" name="fecha" id="fecha">
+          <span style="color: red;">
+            <?php echo $resultadoFecha; ?>
+        </span><br>
         <br>
         <label for="fecha2">Fecha Opcional:</label>
-        <input type="date" name="fecha2" id="fecha2"><br>
+        <input type="date" name="fecha2" id="fecha2">
+          <span style="color: red;">
+            <?php echo $resultadoFecha2; ?>
+        </span><br>
         <br>
 
-        <label for="radio">Radio obligatorio</label><br>
+        <label for="radio">Radio obligatorio</label>
+          <span style="color: red;">
+
+        </span><br>
         <input type="radio" id="opcion1" name="mygroup" value="opcion1">
         <label for="opcion1">Option 1</label>
 
@@ -44,6 +105,7 @@
         <label for="opcion3">Option 3</label>
         <br><br>
         <label for="opciones">Elige una opción:</label>
+        
         <select name="combo_ejemplo" id="opciones">
             <option value="1" selected>Opción 1</option>
             <option value="2">Opción 2 </option>
@@ -51,40 +113,52 @@
         </select>
         <br>
         <br>
-        <label for="opciones">Elige al menos 1 y máximo 3:</label><br>
-        <form>
-            <input type="checkbox" id="option1" name="mygroup" value="option1">
-            <label for="option1">Option 1</label>
+        <label for="opciones">Elige al menos 1 y máximo 3:</label>
+          <span style="color: red;">
+            <?php echo $resultadoCheckBox; ?>
+        </span><br>
 
-            <input type="checkbox" id="option2" name="mygroup" value="option2">
-            <label for="option2">Option 2</label>
+        <input type="checkbox" id="option1" name="mygroup" value="option1">
+        <label for="option1">Option 1</label>
 
-            <input type="checkbox" id="option3" name="mygroup" value="option3">
-            <label for="option3">Option 3</label>
+        <input type="checkbox" id="option2" name="mygroup" value="option2">
+        <label for="option2">Option 2</label>
 
-            <input type="checkbox" id="option1" name="mygroup" value="option1">
-            <label for="option1">Option 1</label>
+        <input type="checkbox" id="option3" name="mygroup" value="option3">
+        <label for="option3">Option 3</label>
 
-            <input type="checkbox" id="option2" name="mygroup" value="option2">
-            <label for="option2">Option 2</label>
+        <input type="checkbox" id="option1" name="mygroup" value="option1">
+        <label for="option1">Option 1</label>
 
-            <input type="checkbox" id="option3" name="mygroup" value="option3">
-            <label for="option3">Option 3</label>
-        </form>
+        <input type="checkbox" id="option2" name="mygroup" value="option2">
+        <label for="option2">Option 2</label>
+
+        <input type="checkbox" id="option3" name="mygroup" value="option3">
+        <label for="option3">Option 3</label>
+
         <br>
         <label for="telefono">telefono :</label>
         <input type="number" name="telefono" id="telefono" placeholder="600 000 000"><br>
+          <span style="color: red;">
+            <?php echo $resultadoTelefono; ?>
+        </span>
         <br>
         <label for="email">Email:</label>
-        <input type="text" name="email" id="telefono"><br>
+        <input type="text" name="email" id="email">
+          <span style="color: red;">
+            <?php echo $resultadoEmail; ?>
+        </span><br>
         <br>
         <label for="contrasena">contraseña:</label>
-        <input type="password" name="contrasena" id="contrasena"><br>
+        <input type="password" name="contrasena" id="contrasena">
+          <span style="color: red;">
+            <?php echo $resultadoContrasena; ?>
+        </span><br>
         <br>
         <label for="documento">Subir documento :</label>
         <input type="file" name="documento" id="documento"><br>
 
-        <input type="submit" value="enviar">
+        <input type="submit" value="Enviar">
 
     </form>
 </body>

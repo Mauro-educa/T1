@@ -1,43 +1,110 @@
 <?php
 
-$nombre = $_POST["nombre"];
-$nombre2 = $_POST["nombre2"];
-$apellido = $_POST["apellido"];
-$apellido2 = $_POST["apellido2"];
-
-$fecha = $_POST["fecha"];
-$fecha2 = $_POST["fecha2"];
-
-$opcion1 = $_POST["opcion1"];
-$opcion2 = $_POST["opcion2"];
-$opcion3 = $_POST["opcion3"];
-
-$opciones = $_POST["opciones"];
- 
-$option1 = $_POST["option1"];
-
-$email = $_POST["email"];
-
-$validNombre = "/^([A-Z][a-z]*)( [A-Z][a-z]*)*$/";
-$validApellidos = "/^([A-Z][a-z]*)( [A-Z][a-z]*)*$/";
-$validFecha = "/^[0-9]{1,2}\/[0-9]{1,2}\/[0-9]{4}$/";
-// $validDNI = "/^[0-9]{9}[a-z]{1}$/i";
-$validCorreo = "/[a-z_0-9]+[@][a-z0-9]+[.][a-z]{2,3}/";
-comprobar("nombre", $nombre, $validNombre);
-comprobar("nombre2", $nombre, $validNombre);
-comprobar("apellido", $apellido, $validApellidos);
-comprobar("email", $email, $validCorreo);
-
-function comprobar($titulo = "", $dato = "", $expresion = "/.*/")
+function validarNombre($nombre)
 {
-    $validDato = preg_match($expresion, $dato);
-    if ($validDato) {
-        
-        echo $titulo . " introducido sí es válido. <br>";
+    $nombreSinEspacios = str_replace(" ", "", $nombre);
+
+    if (ctype_alpha($nombreSinEspacios)) {
+        return "Todo bien";
     } else {
-        echo $titulo . " introducido no es válido. <br>";
-
+        return "Mal";
     }
-
 }
+
+function validarNombre2($nombre2)
+{
+    $nombreSinEspacios = str_replace(" ", "", $nombre2);
+
+    if (ctype_alpha($nombreSinEspacios)) {
+        return "Todo bien";
+    } else {
+        return "Mal";
+    }
+}
+
+function validarApellido($apellido)
+{
+    $sinEspacios = str_replace(" ", "", $apellido);
+
+    if (ctype_alnum($sinEspacios)) {
+        return "Todo bien";
+    } else {
+        return "Mal";
+    }
+}
+
+function validarApellido2($apellido2)
+{
+    $sinEspacios = str_replace(" ", "", $apellido2);
+
+    if (ctype_alnum($sinEspacios)) {
+        return "Todo bien";
+    } else {
+        return "Mal";
+    }
+}
+
+function validarFecha($fecha)
+{
+    // $fechaArr = explode("/",$fecha);
+    $hoy = date('d-m-Y');
+    if ($fecha <= $hoy) {
+        return "Todo bien";
+    } else {
+        return "Mal";
+    }
+}
+
+function validarFecha2($fecha2)
+{
+    // $fechaArr = explode("/",$fecha);
+    $hoy = date('d-m-Y');
+    if ($fecha2 <= $hoy) {
+        return "Todo bien";
+    } else {
+        return "Mal";
+    }
+}
+
+function validarCheckBox($mygroup)
+{
+    if (count($mygroup)>=1 && count($mygroup)<=3) {
+        return "Todo bien";
+    } else {
+        return "Mal";
+    }
+}
+
+function validarTelefono($telefono)
+{
+       $sinEspacios = str_replace(" ", "", $telefono);
+
+    if (ctype_digit($sinEspacios)) {
+        return "Todo bien";
+    } else {
+        return "Mal";
+    }
+}
+
+function validarEmail($email)
+{
+       $sinEspacios = str_replace(" ", "", $email);
+
+    if (preg_match("/[a-z_0-9]+[@][a-z0-9]+[.][a-z]{2,3}/", $sinEspacios)) {
+        return "Todo bien";
+    } else {
+        return "Mal";
+    }
+}
+
+function validarContrasena($contrasena)
+{
+
+    if (preg_match("/^(?=.*[a-zA-Z])(?=.*\d)(?=.*[^a-zA-Z0-9\s]).+$/", $contrasena)) {
+        return "Todo bien";
+    } else {
+        return "Mal";
+    }
+}
+
 ?>
