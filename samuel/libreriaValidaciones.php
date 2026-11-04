@@ -161,7 +161,7 @@ if (!$datosCorrectos) {
     exit;
 }
 ?>
-
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -210,11 +210,7 @@ if (!$datosCorrectos) {
         Teléfono: <?= htmlspecialchars($telefono) ?><br>
         Email: <?= htmlspecialchars($email) ?><br>
 
-        Las cajas seleccionadas son: <?php
-	foreach($selectMultiple as $valor){
-		echo " ".$valor;
-	}
-?>
+        Las cajas seleccionadas son:
 
         <?php
         if (isset($check) && is_array($check)) {
