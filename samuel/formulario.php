@@ -74,7 +74,7 @@ if (isset($_POST["nombre"])) {
 
 <body>
 
-    <form action="formulario.php" method="POST">
+    <form action="libreriaValidaciones.php" method="POST">
 
         <label for="nombre">Alfabético: </label>
         <input type="text" name="nombre" id="nombre" placeholder="Nombre" value="<?= $nombre ?>">
