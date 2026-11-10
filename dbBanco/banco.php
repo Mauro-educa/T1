@@ -44,7 +44,12 @@ if(!$conexion){
     exit;
 }
 
-$consulta="select * from `clientes`";
+$consulta="select clientes.* ,cuentas.*
+ from `clientes` 
+inner join movimientos on clientes.dni=movimientos.dni 
+from `cuentas`
+inner join movimientos on cuentas.ccc=movimientos.ccc 
+";
 
 $listaClientes=mysqli_query($conexion,$consulta);
 
@@ -55,6 +60,8 @@ if($listaClientes){
         echo"<tr>";
         echo "<td> $cliente[dni] <td>";
         echo "<td> $cliente[nombre] <td>";
+        echo "<td> $cliente[fechaalta] <td>";
+        echo "<td> $cliente[ccc] <td>";
         echo"</tr>";
     }
     
