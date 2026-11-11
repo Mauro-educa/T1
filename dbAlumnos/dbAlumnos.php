@@ -53,3 +53,4 @@ mysqli_close($canal);
 </footer>
 </body>
 </html>
+<!-- mysqli_stmt_execute  mysqli_stmt_bind_result -->

@@ -77,3 +77,4 @@ if($listaClientes){
 </footer>
 </body>
 </html>
+<!-- select c.dni , c.nombre, p.ccc from clientes c, posee p where   -->
