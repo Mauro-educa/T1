@@ -1,55 +1,175 @@
 
-<!doctype html>
-<html>
-<head>
-<meta charset="utf-8" />
-<title>Recepción</title>
-<style type="text/css" >
-header {
-	font-family: verdana;
-	font-size: 2em;
-	font-weight: bold;
-	color: white;
-	background-color: red;
-	padding: 10px;
-	margin-bottom: 20px;
-}
-footer {
-	 position: fixed;
-    bottom: 0;
-    right: 0;
-    width: 300px;
-    background-color: red;
-	font-weight: bold;
-	color: white;
-	margin: 5px;
-	padding: 10px;
-}
-</style>
-</head>
-<body>
-<header>
-Datos recibidos
-</header>
-<section>
+
 <?php
-define("IP","127.0.0.1");
-define("USUARIO","alumnosDB");
-define("CLAVE","usuario");
-define("BD","alumnosDB");
-//si pongo @ no muestra errores por pantalla
-$canal=@mysqli_connect(IP,USUARIO,CLAVE,BD);
-if(!$canal){
-    echo "error: ". mysqli_connect_errno()." ". mysqli_connect_error();
-    exit;
+$alumno = "";
+
+if (isset($_POST["alumno"])) {
+    $alumno = $_POST["alumno"];
 }
-mysqli_set_charset($canal,"utf8");
-echo "<br> conexión establecida";
-mysqli_close($canal);
+
+$modulo = "";
+
+if (isset($_POST["modulo"])) {
+    $modulo = $_POST["modulo"];
+}
 ?>
-</section>
-<footer>
-<a href="cliente2.php">Volver</a>
-</footer>
+<!doctype html>
+<html lang="es">
+
+<head>
+	<meta charset="utf-8" />
+	<title>Ejemplo 02</title>
+	<style type="text/css">
+		header {
+			padding: 20px;
+			font-size: 2em;
+			font-weight: bold;
+			background-color: red;
+			color: white;
+			margin-bottom: 15px;
+		}
+
+		article {
+			width: 40%;
+			margin: 0 auto;
+		}
+
+		table {
+			border-collapse: collapse;
+		}
+
+		tr:nth-child(even) {
+			background-color: #cacaca;
+			----
+		}
+
+		th {
+			background-color: green;
+			color: white;
+		}
+
+		th,
+		td {
+			padding: 5px;
+		}
+
+		.arriba {
+			border-top: 1px solid black;
+		}
+	</style>
+</head>
+
+<body>
+	<header>
+		Ejemplo 2
+	</header>
+	<form action="dbAlumnos.php" method="POST">
+
+		<label for="alumno">Nombre del alumno: </label>
+		<input type="text" name="alumno" id="alumno" placeholder="alumno" value="<?= $alumno ?>">
+		<br>
+
+		<label for="modulo">Nombre del modulo: </label>
+		<input type="text" name="modulo" id="modulo" placeholder="modulo" value="<?= $modulo ?>">
+		<br>
+
+		<br>
+		<input type="submit" value="Enviar">
+
+	</form>
+	<section>
+		<?php
+
+		define("IP", "127.0.0.1");
+		define("USUARIO", "alumnosDB");
+		define("CLAVE", "usuario");
+		define("BD", "alumnosDB");
+		$canal = @mysqli_connect(IP, USUARIO, CLAVE, BD, 3307);
+		if (!$canal) {
+			echo "Ha ocurrido el error: " . mysqli_connect_errno() . " " . mysqli_connect_error() . "<br />";
+			exit;
+		}
+		mysqli_set_charset($canal, "utf8");
+
+		$sql = "select a.dni,a.nombre,c.cod,m.nombre from alumno a, cursa c, modulo m where a.dni=c.dni and m.cod=c.cod and a.nombre like '%$alumno%'";
+		$consulta = mysqli_prepare($canal, $sql);
+		if (!$consulta) {
+			echo "Ha ocurrido el error: " . mysqli_errno($canal) . " " . mysqli_error($canal) . "<br />";
+			exit;
+		}
+		mysqli_stmt_execute($consulta);
+		mysqli_stmt_bind_result($consulta, $dni, $nombre, $cod, $nombreM);
+		?>
+		<article>
+			<table>
+				<tr>
+					<th>DNI</th>
+					<th>NOMBRE</th>
+					<th>cod</th>
+					<th>nombre modulo</th>
+				</tr>
+				<?php
+				$dniAnterior = "";
+				while (mysqli_stmt_fetch($consulta)) {
+					echo "<tr>";
+					if ($dniAnterior != $dni) {
+						echo "<td class='arriba'>$dni</td><td class='arriba'>$nombre</td><td class='arriba'>$cod</td><td class='arriba'>$nombreM</td>";
+						$dniAnterior = $dni;
+					} else {
+						echo "<td></td><td></td><td>$cod</td><td>$nombreM</td>";
+					}
+					echo "</tr>";
+				}
+				?>
+			</table>
+		</article>
+		<?php
+		mysqli_stmt_close($consulta);
+		mysqli_close($canal);
+
+		$canal2 = @mysqli_connect(IP, USUARIO, CLAVE, BD, 3307);
+		if (!$canal2) {
+			echo "Ha ocurrido el error: " . mysqli_connect_errno() . " " . mysqli_connect_error() . "<br />";
+			exit;
+		}
+		mysqli_set_charset($canal2, "utf8");
+		$sql = "select m.nombre, m.nHoras , a.nombre from alumno a, cursa c, modulo m where a.dni=c.dni and m.cod=c.cod and m.nombre like '%$modulo%'";
+		$consulta2 = mysqli_prepare($canal2, $sql);
+		if (!$consulta2) {
+			echo "Ha ocurrido el error: " . mysqli_errno($canal2) . " " . mysqli_error($canal2) . "<br />";
+			exit;
+		}
+		mysqli_stmt_execute($consulta2);
+		mysqli_stmt_bind_result($consulta2, $nombreModulo, $horasModulo, $nombreAlumno);
+		?>
+		<article>
+			<table>
+				<tr>
+					<th>nombre Modulo</th>
+					<th>horas Modulo</th>
+					<th>nombre Alumno</th>
+					
+				</tr>
+				<?php
+				$nombreAlumnoAnterior = "";
+				while (mysqli_stmt_fetch($consulta2)) {
+					echo "<tr>";
+					if ($nombreAlumnoAnterior != $nombreAlumno) {
+						echo "<td class='arriba'>$nombreModulo</td><td class='arriba'>$horasModulo</td><td class='arriba'>$nombreAlumno</td>";
+						$nombreAlumnoAnterior = $nombreAlumno;
+					} else {
+						echo "<td></td><td></td><td>$nombreAlumno</td>";
+					}
+					echo "</tr>";
+				}
+				?>
+			</table>
+		</article>
+		<?php
+		mysqli_stmt_close($consulta2);
+		mysqli_close($canal2);
+		?>
+		<section>
 </body>
+
 </html>
