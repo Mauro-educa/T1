@@ -28,3 +28,30 @@ index (dni),
 foreign key (dni) references alumno (dni),
 primary key (cod,dni)
 )engine=innodb;
+
+
+-- ALUMNOS (5 filas)
+INSERT INTO alumno (nombre, apellido1, apellido2, dni) VALUES
+('Carlos', 'García', 'López', '12345678A'),
+('María', 'Fernández', 'Pérez', '23456789B'),
+('Juan', 'Martínez', 'Sánchez', '34567890C'),
+('Laura', 'González', 'Ruiz', '45678901D'),
+('Pedro', 'Rodríguez', 'Díaz', '56789012E');
+
+
+-- MODULOS (5 filas)
+INSERT INTO modulo (nombre, nHoras) VALUES
+('Programación', 256),
+('Bases de Datos', 192),
+('Lenguajes de Marcas', 128),
+('Entornos de Desarrollo', 96),
+('Sistemas Informáticos', 192);
+
+
+-- CURSA (5 filas)
+INSERT INTO cursa (cod, dni) VALUES
+(1, '12345678A'),
+(2, '23456789B'),
+(3, '34567890C'),
+(4, '45678901D'),
+(5, '56789012E');
