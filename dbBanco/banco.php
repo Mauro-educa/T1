@@ -38,7 +38,7 @@ define("USUARIO","banco");
 define("CLAVE","bancoMalo");
 define("BD","banco");
 //si pongo @ no muestra errores por pantalla
-$conexion=@mysqli_connect(IP,USUARIO,CLAVE,BD,3307);
+$conexion=mysqli_connect(IP,USUARIO,CLAVE,BD);
 if(!$conexion){
     echo "error: ". mysqli_connect_errno()." ". mysqli_connect_error();
     exit;

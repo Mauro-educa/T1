@@ -40,7 +40,6 @@ if (isset($_POST["modulo"])) {
 
 		tr:nth-child(even) {
 			background-color: #cacaca;
-			----
 		}
 
 		th {
@@ -84,7 +83,7 @@ if (isset($_POST["modulo"])) {
 		define("USUARIO", "alumnosDB");
 		define("CLAVE", "usuario");
 		define("BD", "alumnosDB");
-		$canal = @mysqli_connect(IP, USUARIO, CLAVE, BD, 3307);
+		$canal = @mysqli_connect(IP, USUARIO, CLAVE, BD);
 		if (!$canal) {
 			echo "Ha ocurrido el error: " . mysqli_connect_errno() . " " . mysqli_connect_error() . "<br />";
 			exit;
@@ -127,11 +126,12 @@ if (isset($_POST["modulo"])) {
 		mysqli_stmt_close($consulta);
 		mysqli_close($canal);
 
-		$canal2 = @mysqli_connect(IP, USUARIO, CLAVE, BD, 3307);
+		$canal2 = @mysqli_connect(IP, USUARIO, CLAVE, BD);
 		if (!$canal2) {
 			echo "Ha ocurrido el error: " . mysqli_connect_errno() . " " . mysqli_connect_error() . "<br />";
 			exit;
 		}
+		
 		mysqli_set_charset($canal2, "utf8");
 		$sql = "select m.nombre, m.nHoras , a.nombre from alumno a, cursa c, modulo m where a.dni=c.dni and m.cod=c.cod and m.nombre like '%$modulo%'";
 		$consulta2 = mysqli_prepare($canal2, $sql);

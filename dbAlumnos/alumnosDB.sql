@@ -30,7 +30,6 @@ primary key (cod,dni)
 )engine=innodb;
 
 
--- ALUMNOS (5 filas)
 INSERT INTO alumno (nombre, apellido1, apellido2, dni) VALUES
 ('Carlos', 'García', 'López', '12345678A'),
 ('María', 'Fernández', 'Pérez', '23456789B'),
@@ -39,7 +38,6 @@ INSERT INTO alumno (nombre, apellido1, apellido2, dni) VALUES
 ('Pedro', 'Rodríguez', 'Díaz', '56789012E');
 
 
--- MODULOS (5 filas)
 INSERT INTO modulo (nombre, nHoras) VALUES
 ('Programación', 256),
 ('Bases de Datos', 192),
@@ -48,10 +46,20 @@ INSERT INTO modulo (nombre, nHoras) VALUES
 ('Sistemas Informáticos', 192);
 
 
--- CURSA (5 filas)
 INSERT INTO cursa (cod, dni) VALUES
 (1, '12345678A'),
 (2, '23456789B'),
 (3, '34567890C'),
 (4, '45678901D'),
 (5, '56789012E');
+
+-- SELECT 
+--     a.dni,
+--     a.nombre,
+--     a.apellido1,
+--     a.apellido2,
+--     m.cod,
+--     m.nombre
+-- FROM alumno a
+-- JOIN cursa c ON c.dni = a.dni
+-- JOIN modulo m ON m.cod = c.cod;
