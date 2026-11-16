@@ -61,8 +61,8 @@ mysqli_stmt_bind_param($consulta, "s", $cuentacorr);
 
 mysqli_stmt_execute($consulta);
 mysqli_stmt_store_result($consulta);
-echo "CCC introducido: " . htmlspecialchars($ccc);
-echo "<br>Número de resultados: " . mysqli_stmt_num_rows($consulta);
+// echo "CCC introducido: " . htmlspecialchars($ccc);
+// echo "<br>Número de resultados: " . mysqli_stmt_num_rows($consulta);
 // if (mysqli_stmt_field_count($consulta) < 1) {
 // 	header("Location: solicitarSaldo.php?mensaje=" . urlencode("no existe esa cuenta"));
 // 	exit;

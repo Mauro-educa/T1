@@ -232,7 +232,7 @@
 
 		$consulta = mysqli_prepare($canal, $sql2);
 
-		mysqli_stmt_bind_param($consulta, "sssss", $posicion, $planta, $seccion, $estanteria, $descripcion);
+		mysqli_stmt_bind_param($consulta, "siiis", $posicion, $planta, $seccion, $estanteria, $descripcion);
 		if (!$consulta) {
 			echo "Ha ocurrido el error: " . mysqli_errno($canal) . " " . mysqli_error($canal) . "<br />";
 			exit;
