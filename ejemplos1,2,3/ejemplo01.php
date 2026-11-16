@@ -208,8 +208,9 @@
 		
 		$canal = @mysqli_connect(IPb, USUARIOb, CLAVEb, BDb);
 		$sql2 = "INSERT INTO libros (ISBN, titulo, autor, tematica, fecha, n_paginas, posicion, ejemplar, prestado) VALUES
-				('$ISBN', '$titulo', '$autor', '$tematica', '$fecha', $n_paginas, '$posicion',$ejemplar, $prestado)";
+				(?,?,?,?,?,?,?,?,?)";
 		$consulta = mysqli_prepare($canal, $sql2);
+		mysqli_stmt_bind_param($consulta, "sssssssss", $ISBN, $titulo, $autor, $tematica, $fecha, $n_paginas, $posicion,$ejemplar, $prestado);
 
 		if (!$consulta) {
 			echo "Ha ocurrido el error: " . mysqli_errno($canal) . " " . mysqli_error($canal) . "<br />";
@@ -224,10 +225,14 @@
 
 		///__________________----------------------------------------
 		$canal = @mysqli_connect(IPb, USUARIOb, CLAVEb, BDb);
-		$sql2 = "INSERT INTO ordenacion (posicion, planta, seccion, estanteria, descripcion) VALUES
-('$posicion', $planta, $seccion, $estanteria, '$descripcion')";
+
+		$sql2 = "INSERT INTO ordenacion 
+         (posicion, planta, seccion, estanteria, descripcion) 
+         VALUES (?, ?, ?, ?, ?)";
+
 		$consulta = mysqli_prepare($canal, $sql2);
 
+		mysqli_stmt_bind_param($consulta, "sssss", $posicion, $planta, $seccion, $estanteria, $descripcion);
 		if (!$consulta) {
 			echo "Ha ocurrido el error: " . mysqli_errno($canal) . " " . mysqli_error($canal) . "<br />";
 			exit;
