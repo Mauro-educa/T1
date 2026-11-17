@@ -42,6 +42,9 @@
 		if (isset($_POST['fecha'])) {
 			$fecha = strip_tags(trim($_POST['fecha']));
 		}
+		if(validarFecha($fecha)){
+			exit;
+		}
 		$n_paginas = "";
 		if (isset($_POST['n_paginas'])) {
 			$n_paginas = strip_tags(trim($_POST['n_paginas']));
