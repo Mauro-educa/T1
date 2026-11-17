@@ -2,7 +2,7 @@ create database biblioteca;
 create user biblioteca identified by 'biblioteca';
 use biblioteca;
 grant all on biblioteca.* to biblioteca;
---
+
 CREATE TABLE libros (
   ISBN VARCHAR(8)primary key,
   titulo varchar(255),
@@ -27,7 +27,6 @@ CREATE TABLE ordenacion (
 
 USE biblioteca;
 
--- Insertar ubicaciones
 USE biblioteca;
 
 INSERT INTO ordenacion (posicion, planta, seccion, estanteria, descripcion) VALUES
