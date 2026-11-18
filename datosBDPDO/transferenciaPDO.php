@@ -32,7 +32,7 @@ if (!$datosCorrectos){
 	exit;
 }
 include "../../seguridad/tema03/datosBDPDO.php";
-
+//array asociativo de comandos
 $opciones = array(PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8");
 $canal = new PDO(PDO_MYSQL_HOST,PDO_MYSQL_USER,PDO_MYSQL_PASSWORD, $opciones);
 

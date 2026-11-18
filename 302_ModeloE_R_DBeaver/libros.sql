@@ -3,19 +3,20 @@ create user alumnosDB identified by 'usuario';
 use alumnosDB;
 grant all on alumnosDB.* to alumnosDB;
 --
-CREATE TABLE libros (
-  nombre VARCHAR(75) not null,
-
-  id int primary key auto_increment
-) engine =innodb;
---
---
 CREATE TABLE editoriales (
   nombre VARCHAR(75)not null,
 
   cod  int primary key auto_increment
 ) engine=innodb;
 --
+CREATE TABLE libros (
+  nombre VARCHAR(75) not null,
+  cod int ,
+  foreign key (cod) references editoriales (cod),
+  index (cod),
+  id int primary key auto_increment,
+
+) engine =innodb;
 
 create table pertenece (
 cod int not null,
@@ -28,9 +29,9 @@ primary key (cod,id)
 )engine=innodb;
 
 
-INSERT INTO libros (nombre) VALUES
-('El quijote'),
-('Platero y yo');
+INSERT INTO libros (nombre,cod) VALUES
+('El quijote',1),
+('Platero y yo',2);
 
 
 INSERT INTO editoriales (nombre) VALUES
