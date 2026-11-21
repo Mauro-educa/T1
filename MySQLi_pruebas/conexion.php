@@ -13,7 +13,7 @@ $listaPersonas = mysqli_query($conexion, $consulta);
 if ($listaPersonas) {
     foreach ($listaPersonas as $persona) {
         echo "
-        $persona[id]
+        $persona[id_persona]
          $persona[nombre]
           $persona[apellidos]
            $persona[telefono]
