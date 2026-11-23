@@ -4,7 +4,6 @@ $decimales;
 $numMonedas=0;
 $valor = 46.00;
 while ($valor >0.01) {
-    switch ($valor) {
         if( $valor > 2){
             $numMonedas++;
             $valor -= 2;
@@ -37,7 +36,6 @@ while ($valor >0.01) {
             $valor -= 0.01;
             $numMonedas++;
             }
-    }
 }
 echo $numMonedas;
 ?>
