@@ -33,10 +33,9 @@ function insertAlumno()
         $ciclo = strip_tags(trim($_GET["ciclo"]));
     }
 
-    $sql="INSERT INTO ordenacion 
+    $sql="INSERT INTO alumnos 
          (posicion, planta, seccion, estanteria, descripcion) 
          VALUES (?, ?, ?, ?, ?)";
-
 
 
 }
