@@ -1,6 +1,9 @@
 <?php
 
-include "../../seguridad/tema03/datosBDPDO.php";
+// include "../seguridad/tema03/datosBDPDO.php";
+define("PDO_MYSQL_HOST","mysql:host=localhost;dbname=biblioteca");
+define("PDO_MYSQL_USER","root");
+define("PDO_MYSQL_PASSWORD","");
 //array asociativo de comandos
 $opciones = array(PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8");
 $canal = new PDO(PDO_MYSQL_HOST,PDO_MYSQL_USER,PDO_MYSQL_PASSWORD, $opciones);
