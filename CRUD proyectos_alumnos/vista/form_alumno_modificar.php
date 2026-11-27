@@ -34,4 +34,9 @@ require_once __DIR__ . '/encabezado.php';
         <input type="text" name="ciclo" id="ciclo">
     </form>
 </main>
+<?php 
+if(modificarAlumno()){
+    require_once __DIR__ . '/vista_alumno.php';
+}
+ ?>
 <?php require_once __DIR__ . '/pie.php'; ?>
