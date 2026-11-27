@@ -1,7 +1,7 @@
 <?php
-$servidor = "mysql:dbname=pruebas;";
-$usuario = "alumno";
-$pw = "1234";
+$servidor = "mysql:host=127.0.0.1;port=3307;dbname=pruebas;charset=utf8mb4";
+$usuario  = "pruebas";
+$pw       = "pruebas";
 
 try{
 $conexion=new PDO($servidor,$usuario,$pw);
@@ -13,3 +13,5 @@ echo "conectado";
 
 
 ?>
+
+
