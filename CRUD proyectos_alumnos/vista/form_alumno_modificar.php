@@ -1,10 +1,11 @@
 <?php
 // $titulo = "Inicio | Proyectos de Alumnos";
-require_once __DIR__ . '/encabezado.php';
+require_once __DIR__ . '/../encabezado.php';
+require_once __DIR__ . '/../controlador/alumnoController.php';
 ?>
 <main>
     <h1>Modificar</h1>
-    <form action="alumnoController.php" method="post">
+    <form  action="../controlador/alumnoController.php" method="get">
 
         <label for="id_alumno">id del alumno:</label>
         <input type="number" name="id_alumno" id="id_alumno">
@@ -32,11 +33,14 @@ require_once __DIR__ . '/encabezado.php';
 
         <label for="ciclo">ciclo:</label>
         <input type="text" name="ciclo" id="ciclo">
+            <input type="hidden" name="accion" value="editar">
+            <input type="hidden" name="id_alumno" value="<?= $alumno['id_alumno'] ?>">
+            <button type="submit">editar</button>
     </form>
 </main>
-<?php 
-if(modificarAlumno()){
+<?php   
+if (modificarAlumno()) {
     require_once __DIR__ . '/vista_alumno.php';
 }
- ?>
-<?php require_once __DIR__ . '/pie.php'; ?>
+?>
+<?php require_once __DIR__ . '/../pie.php'; ?>
