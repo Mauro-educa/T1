@@ -13,9 +13,10 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                 break;
             case "eliminar":
                 eliminarAlumno();
+                header("Location: ../index.php");
                 break;
             default:
-                header('Location: ../vista/lista_alumno.php');
+                header("Location: ../index.php");
                 exit;
         }
     }
@@ -67,6 +68,56 @@ function insertAlumno()
 
 
 }
+function insertAlumnoPDO()
+{
+    $dni = "";
+    if (isset($_GET["dni"])) {
+        $dni = strip_tags(trim($_GET["dni"]));
+    }
+    $nombre = "";
+    if (isset($_GET["nombre"])) {
+        $nombre = strip_tags(trim($_GET["nombre"]));
+    }
+    $apellido1 = "";
+    if (isset($_GET["apellido1"])) {
+        $apellido1 = strip_tags(trim($_GET["apellido1"]));
+    }
+    $apellido2 = "";
+    if (isset($_GET["apellido2"])) {
+        $apellido2 = strip_tags(trim($_GET["apellido2"]));
+    }
+
+    $email = "";
+    if (isset($_GET["email"])) {
+        $email = strip_tags(trim($_GET["email"]));
+    }
+    $telefono = "";
+    if (isset($_GET["telefono"])) {
+        $telefono = strip_tags(trim($_GET["telefono"]));
+    }
+    $ciclo = "";
+    if (isset($_GET["ciclo"])) {
+        $ciclo = strip_tags(trim($_GET["ciclo"]));
+    }
+
+    $sql = "INSERT INTO alumnos 
+         (dni, nombre, apellido1, apellido2, email,telefono,ciclo) 
+         VALUES (:dni, :nombre, :apellido1, :apellido2, :email,:telefono,:ciclo)";
+    $conexion = conexionPDO();
+    $sentencia = $conexion->prepare($sql);
+    $sentencia->bindParam(":dni", $dni, PDO::PARAM_STR);
+    $sentencia->bindParam(":nombre", $nombre, PDO::PARAM_STR);
+    $sentencia->bindParam(":apellido1", $apellido1, PDO::PARAM_STR);
+    $sentencia->bindParam(":apellido2", $apellido2, PDO::PARAM_STR);
+    $sentencia->bindParam(":email", $email, PDO::PARAM_STR);
+    $sentencia->bindParam(":telefono", $telefono, PDO::PARAM_INT);
+    $sentencia->bindParam(":ciclo", $ciclo, PDO::PARAM_STR);
+
+    $sentencia->execute();
+
+
+
+}
 function listarAlumno()
 {
     $arrAlumnos = [];
@@ -82,21 +133,26 @@ function listarAlumno()
     $listaAlumnos = mysqli_query($conexion, $consulta);
 
     if ($listaAlumnos) {
+        return $listaAlumnos;
+    } else {
+        return false;
+    }
 
-        // foreach ($listaAlumnos as $alumno) {
-        //     $arrUnAlumno = [];
-        //     array_push(
-        //         $arrUnAlumno,
-        //         $alumno["id_alumno"],
-        //         $alumno["nombre"],
-        //         $alumno["apellido1"],
-        //         $alumno["apellido2"],
-        //         $alumno["email"],
-        //         $alumno["telefono"],
-        //         $alumno["ciclo"]
-        //     );
-        // }
-        // array_push($arrAlumnos, $arrUnAlumno);
+}
+function listarAlumnoPDO()
+{
+    $conexion = conexionPDO();
+
+    echo "<h1> conectado <h1>";
+
+    $sql = "select * from alumnos";
+    $conexion = conexionPDO();
+    $sentencia = $conexion->prepare($sql);
+    $sentencia->execute();
+    $listaAlumnos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+
+    if ($listaAlumnos) {
+
         return $listaAlumnos;
     } else {
         return false;
@@ -118,25 +174,30 @@ function listarAlumnoId($id)
     $columnasAlumno = [];
 
     if ($listaAlumnos) {
-        foreach ($listaAlumnos as $alumno) {
-            array_push(
-                $columnasAlumno,
-                $alumno["id_alumno"],
-                $alumno["nombre"],
-                $alumno["apellido1"],
-                $alumno["apellido2"],
-                $alumno["email"],
-                $alumno["telefono"],
-                $alumno["ciclo"]
-            );
 
-        }
         return $listaAlumnos;
     } else {
         return false;
     }
 }
 
+function listarAlumnoIdPDO($id)
+{
+
+    $conexion = conexionPDO();
+    $sql = "SELECT * FROM alumnos WHERE id_alumno LIKE ?";
+
+    $sentencia = $conexion->prepare($sql);
+    $sentencia->execute();
+    $listaAlumnos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+
+    if ($listaAlumnos) {
+
+        return $listaAlumnos;
+    } else {
+        return false;
+    }
+}
 
 function modificarAlumno()
 {
@@ -185,6 +246,59 @@ function modificarAlumno()
     }
 }
 
+function modificarAlumnoPDO()
+{
+    $id = "";
+    if (isset($_GET["id_alumno"])) {
+        $id = strip_tags(trim($_GET["id_alumno"]));
+    }
+    $dni = "";
+    if (isset($_GET["dni"])) {
+        $dni = strip_tags(trim($_GET["dni"]));
+    }
+    $nombre = "";
+    if (isset($_GET["nombre"])) {
+        $nombre = strip_tags(trim($_GET["nombre"]));
+    }
+    $apellido1 = "";
+    if (isset($_GET["apellido1"])) {
+        $apellido1 = strip_tags(trim($_GET["apellido1"]));
+    }
+    $apellido2 = "";
+    if (isset($_GET["apellido2"])) {
+        $apellido2 = strip_tags(trim($_GET["apellido2"]));
+    }
+
+    $email = "";
+    if (isset($_GET["email"])) {
+        $email = strip_tags(trim($_GET["email"]));
+    }
+    $telefono = "";
+    if (isset($_GET["telefono"])) {
+        $telefono = strip_tags(trim($_GET["telefono"]));
+    }
+    $ciclo = "";
+    if (isset($_GET["ciclo"])) {
+        $ciclo = strip_tags(trim($_GET["ciclo"]));
+    }
+    $conexion = conexionPDO();
+    $sql = "UPDATE alumnos SET dni = ?,nombre = ?, apellido1 = ?,apellido2 = ?,email = ? ,telefono = ?,ciclo = ? WHERE id_alumno =?";
+    $sentencia = $conexion->prepare($sql);
+    $sentencia->bindParam(":dni", $dni, PDO::PARAM_STR);
+    $sentencia->bindParam(":nombre", $nombre, PDO::PARAM_STR);
+    $sentencia->bindParam(":apellido1", $apellido1, PDO::PARAM_STR);
+    $sentencia->bindParam(":apellido2", $apellido2, PDO::PARAM_STR);
+    $sentencia->bindParam(":email", $email, PDO::PARAM_STR);
+    $sentencia->bindParam(":telefono", $telefono, PDO::PARAM_INT);
+    $sentencia->bindParam(":ciclo", $ciclo, PDO::PARAM_STR);
+     $sentencia->bindParam(":id_alumno", $id, PDO::PARAM_INT);
+    if ($sentencia->execute()) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
 
 function eliminarAlumno()
 {
@@ -193,11 +307,30 @@ function eliminarAlumno()
         $id = strip_tags(trim($_GET["id_alumno"]));
     }
     $conexion = conexion();
-    $sql = "DELETE from alumnos  WHERE id =?";
+    $sql = "DELETE from alumnos  WHERE id_alumno =?";
     $stmt = mysqli_prepare($conexion, $sql);
     mysqli_stmt_bind_param($stmt, "i", $id);
-    mysqli_stmt_execute($stmt);
+
     if (mysqli_stmt_execute($stmt)) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+function eliminarAlumnoPDO()
+{
+    $id = "";
+    if (isset($_GET["id_alumno"])) {
+        $id = strip_tags(trim($_GET["id_alumno"]));
+    }
+    $conexion = conexionPDO();
+    $sql = "DELETE from alumnos  WHERE id_alumno =:id_alumno";
+    $sentencia=$conexion->prepare($sql);
+    $sentencia->bindParam(":id_alumno",$id,PDO::PARAM_INT);
+
+
+    if ($sentencia->execute()) {
         return true;
     } else {
         return false;

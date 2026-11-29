@@ -14,13 +14,12 @@ $listaAlumno = listarAlumnoId($id);
 
 <main>
     <section class="portada">
-        <p>Consultaalumnos.</p>
+        <p>Consulta alumno.</p>
         <a class="boton" href="/../index.php">Volver</a>
     </section>
 
     <section class="listado">
         <h2>Alumnos</h2>
-        <a class="boton" href="form_alumnos_insert.php">Añadir alumno</a>
 
         <table class="tabla">
             <tr>

@@ -1,8 +1,9 @@
 <?php
+
 $titulo = "Inicio | Proyectos de Alumnos";
 
-require_once __DIR__ . '../controlador/alumnoController.php';
-$listaAlumnos = listarAlumno();
+require_once __DIR__ . '/controlador/alumnoController.php';
+$listaAlumnos = listarAlumnoPDO();
 
 require_once __DIR__ . '/encabezado.php';
 ?>
@@ -52,7 +53,7 @@ require_once __DIR__ . '/encabezado.php';
                             </form>
                         </td>
                         <td>
-                            <form action="controlador/alumnoController.php" method="post">
+                            <form action="controlador/alumnoController.php" method="get">
                                 <input type="hidden" name="accion" value="eliminar">
                                 <input type="hidden" name="id_alumno" value="<?= $alumno['id_alumno'] ?>">
                                 <button type="submit">Eliminar</button>
