@@ -46,12 +46,15 @@ require_once __DIR__ . '/encabezado.php';
                         <td><?= $alumno['ciclo'] ?></td>
                         <td>
 
-                                <a href="vista/form_alumno_modificar.php">Modificar</a>
+                            <form action="vista/form_alumno_modificar.php" method="get">
+                                <input type="hidden" name="id_alumno" value="<?= $alumno['id_alumno'] ?>">
+                                <button type="submit">Modificar</button>
+                            </form>
                         </td>
                         <td>
                             <form action="controlador/alumnoController.php" method="post">
                                 <input type="hidden" name="accion" value="eliminar">
-                                <input type="hidden" name="id" value="<?= $alumno['id_alumno'] ?>">
+                                <input type="hidden" name="id_alumno" value="<?= $alumno['id_alumno'] ?>">
                                 <button type="submit">Eliminar</button>
                             </form>
                         </td>

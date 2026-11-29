@@ -37,7 +37,9 @@ require_once __DIR__ . '/../controlador/alumnoController.php';
             <input type="hidden" name="id_alumno" value="<?= $alumno['id_alumno'] ?>">
             <button type="submit">editar</button>
     </form>
+
 </main>
+
 <?php   
 if (modificarAlumno()) {
     require_once __DIR__ . '/vista_alumno.php';

@@ -1,21 +1,21 @@
 <?php
 // $titulo = "Inicio | Proyectos de Alumnos";
-
+require_once __DIR__ . '/../encabezado.php';
 require_once __DIR__ . '/../controlador/alumnoController.php';
 
 $id = "";
 if (isset($_GET["id_alumno"])) {
     $id = strip_tags(trim($_GET["id_alumno"]));
 }
-$listaAlumnos = listarAlumnoId($id);
+$listaAlumno = listarAlumnoId($id);
 
-require_once __DIR__ . '/encabezado.php';
+
 ?>
 
 <main>
     <section class="portada">
         <p>Consultaalumnos.</p>
-        <a class="boton" href="proyectos.php">Acceder a la aplicación</a>
+        <a class="boton" href="/../index.php">Volver</a>
     </section>
 
     <section class="listado">
@@ -35,10 +35,10 @@ require_once __DIR__ . '/encabezado.php';
                 <th colspan="2">Acciones</th>
             </tr>
             <?php
-            if ($listaAlumnos == null) {
+            if ($listaAlumno == null) {
                 echo "no hay registros";
             } else {
-                foreach ($listaAlumnos as $alumno) { ?>
+                foreach ($listaAlumno as $alumno) { ?>
                     <tr>
                         <td><?= $alumno['id_alumno'] ?></td>
                         <td><?= $alumno['dni'] ?></td>
@@ -56,4 +56,4 @@ require_once __DIR__ . '/encabezado.php';
         </table>
     </section>
 </main>
-<?php require_once __DIR__ . '/pie.php'; ?>
+<?php require_once __DIR__ . '/../pie.php'; ?>
