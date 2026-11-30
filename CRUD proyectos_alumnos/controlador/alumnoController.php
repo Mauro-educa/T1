@@ -1,18 +1,20 @@
 <?php
 include_once __DIR__ . "/../config/conexion.php";
+include_once __DIR__ . "/validaciones.php";
 
 
 if ($_SERVER["REQUEST_METHOD"] == "GET") {
     if (isset($_GET["accion"])) {
         switch ($_GET["accion"]) {
             case "insertar":
-                insertAlumno();
+                validaciones("form_alumno_insert.php");
+                insertAlumnoPDO();
                 break;
             case "modificar":
-                modificarAlumno();
+                modificarAlumnoPDO();
                 break;
             case "eliminar":
-                eliminarAlumno();
+                eliminarAlumnoPDO();
                 header("Location: ../index.php");
                 break;
             default:
@@ -74,6 +76,7 @@ function insertAlumnoPDO()
     if (isset($_GET["dni"])) {
         $dni = strip_tags(trim($_GET["dni"]));
     }
+
     $nombre = "";
     if (isset($_GET["nombre"])) {
         $nombre = strip_tags(trim($_GET["nombre"]));
@@ -282,7 +285,8 @@ function modificarAlumnoPDO()
         $ciclo = strip_tags(trim($_GET["ciclo"]));
     }
     $conexion = conexionPDO();
-    $sql = "UPDATE alumnos SET dni = ?,nombre = ?, apellido1 = ?,apellido2 = ?,email = ? ,telefono = ?,ciclo = ? WHERE id_alumno =?";
+    $sql = "UPDATE alumnos SET dni = :dni,nombre = :nombre, apellido1 = :apellido1,
+    apellido2 = :apellido2, email = :email ,telefono = :telefono,ciclo = :ciclo WHERE id_alumno =:id_alumno";
     $sentencia = $conexion->prepare($sql);
     $sentencia->bindParam(":dni", $dni, PDO::PARAM_STR);
     $sentencia->bindParam(":nombre", $nombre, PDO::PARAM_STR);
@@ -291,7 +295,7 @@ function modificarAlumnoPDO()
     $sentencia->bindParam(":email", $email, PDO::PARAM_STR);
     $sentencia->bindParam(":telefono", $telefono, PDO::PARAM_INT);
     $sentencia->bindParam(":ciclo", $ciclo, PDO::PARAM_STR);
-     $sentencia->bindParam(":id_alumno", $id, PDO::PARAM_INT);
+    $sentencia->bindParam(":id_alumno", $id, PDO::PARAM_INT);
     if ($sentencia->execute()) {
         return true;
     } else {
@@ -326,8 +330,8 @@ function eliminarAlumnoPDO()
     }
     $conexion = conexionPDO();
     $sql = "DELETE from alumnos  WHERE id_alumno =:id_alumno";
-    $sentencia=$conexion->prepare($sql);
-    $sentencia->bindParam(":id_alumno",$id,PDO::PARAM_INT);
+    $sentencia = $conexion->prepare($sql);
+    $sentencia->bindParam(":id_alumno", $id, PDO::PARAM_INT);
 
 
     if ($sentencia->execute()) {

@@ -1,12 +1,18 @@
 <?php
 // $titulo = "Inicio | Proyectos de Alumnos";
 require_once __DIR__ . '/../encabezado.php';
+
+$mensaje_dni="";
+if(isset($_GET["mensaje_dni"])){
+$mensaje_dni=$_GET["mensaje_dni"];
+}
 ?>
 <main>
     <form action="../controlador/alumnoController.php" method="get">
 
         <label for="dni">dni:</label>
         <input type="text" name="dni" id="dni">
+        <label for="mensaje_dni"><?= $mensaje_dni ?></label>
         <br>
         <label for="nombre">Nombre:</label>
         <input type="text" name="nombre" id="nombre">
@@ -22,7 +28,6 @@ require_once __DIR__ . '/../encabezado.php';
         <br>
         <label for="telefono">telefono:</label>
         <input type="number" name="telefono" id="telefono">
-
         <br>
         <label for="ciclo">ciclo:</label>
         <input type="text" name="ciclo" id="ciclo">
