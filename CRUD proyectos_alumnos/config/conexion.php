@@ -1,5 +1,5 @@
 <?php
-define("IP", "127.0.0.1");
+define("IP", "localhost");
 define("USUARIO", "alumno");
 define("CLAVE", "alumno");
 define("BD", "proyectos_alumnos");
@@ -17,7 +17,7 @@ function conexion($ip = IP, $usuario = USUARIO, $clave = CLAVE, $bd = BD)
 function conexionPDO($ip = IP, $usuario = USUARIO, $clave = CLAVE, $bd = BD)
 {
     try {
-        $conexion = new PDO("mysql:host=$ip;dbname=$bd;charset=utf8", $usuario, $clave);
+        $conexion = new PDO("mysql:host=$ip;port=3307;dbname=$bd", $usuario, $clave);
         $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         return $conexion;
     } catch (PDOException $e) {
