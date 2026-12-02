@@ -9,27 +9,28 @@ function validarNombreTelefono($nombre, $telefono)
     if ($nombre != "") {
         $telefono = trim($telefono);
         if ($telefono != "") {
-            if (preg_match("/^[6,9,7][0-9]{8}$/", $telefono) || $telefono = "") {
+            if (preg_match("/^[697][0-9]{8}$/", $telefono)) {
                 nombreExiste($nombre, $telefono);
-
-                return true;
+                exit();
             } else {
                 $http = "Location: indice.php?";
                 $http .= "avisoTelefono=" . urlencode("el teléfono debe empezar por 6 o 9 y contener 9 cifras");
                 header($http);
-                return false;
+                exit();
             }
         } else {
             $http = "Location: indice.php?";
-            $http .= "avisoTelefono=" . urlencode("el telefono no puede estar vacío");
+            $http .= "avisoTelefono=" . urlencode("si teléfono está vacío se elimina el contacto");
             header($http);
             telefonoVacio($nombre, $telefono);
-            return false;
+            exit();
         }
     } else {
         $http = "Location: indice.php?";
         $http .= "avisoNombre=" . urlencode("el nombre no puede estar vacío");
         header($http);
+        exit();
+
     }
 }
 
@@ -43,14 +44,14 @@ function telefonoVacio($nombre, $telefono)
 }
 function nombreExiste($nombre, $telefono)
 {
-    $nombre = trim($nombre);
     $existe = false;
     $listaContactos = mostrarContactos();
     foreach ($listaContactos as $contacto) {
-        if ($contacto == $nombre) {
+        if (mb_strtolower(trim($contacto["nombre"])) == mb_strtolower($nombre)) {
             actualizarContacto($nombre, $telefono);
             $existe = true;
-            return false;
+            exit();
+
         }
     }
     if (!$existe) {

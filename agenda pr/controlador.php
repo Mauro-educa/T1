@@ -18,7 +18,7 @@ validarNombreTelefono($nombre, $telefono);
 
 function conexionPDO()
 {
-    $dsn = 'mysql:dbname=agenda;host=127.0.0.1';
+    $dsn = 'mysql:dbname=agenda;host=127.0.0.1;port=3307';
     $usuario = 'agenda';
     $contraseña = 'agenda1234';
     echo "conexion";
