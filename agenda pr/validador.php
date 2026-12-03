@@ -2,7 +2,6 @@
 include_once 'controlador.php';
 
 
-
 function validarNombreTelefono($nombre, $telefono)
 {
     $nombre = trim($nombre);
