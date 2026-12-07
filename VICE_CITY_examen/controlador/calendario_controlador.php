@@ -58,26 +58,17 @@ function mostrarEquipo()
 {
     $arrEquipos = [];
     $conexion = conexionMySQLi();
-    $sql = " SELECT piloto_principal,copiloto ,lema from equipos";
 
+    $sql = "SELECT codigo, piloto_principal, copiloto, lema FROM equipos";
     $result = $conexion->query($sql);
-    if ($result->num_rows > 0) {
 
-        $resultados = $result->fetch_assoc();
-        array_push(
-            $arrEquipos,
-
-            $resultados["codigo"],
-            $resultados["piloto_principal"],
-            $resultados["copiloto"],
-            $resultados["lema"],
-        );
-
-        return $resultados;
-    } else {
-        echo "0 results";
+    if ($result !== false) {
+        $arrEquipos = $result->fetch_all(MYSQLI_ASSOC);
     }
 
+    $conexion->close();
+
+    return $arrEquipos;
 }
 
 function mostrarPiloto($id)
@@ -190,5 +181,69 @@ function premioNeto($premios)
         $total += $premio;
     }
     return $total;
+}
+
+function nombreEnClave($nombreCompleto)
+{
+    $nombreEnClave = "";
+    $arrNombre = explode(" ", $nombreCompleto);
+    foreach ($arrNombre as $palabra) {
+        $nombreEnClave .= strtoupper($palabra[0]);
+    }
+    return $nombreEnClave;
+}
+
+
+function garajeMapa($fila, $columna, $codigo, $mapa = null)
+{
+    $filComisaria1 = 0;
+    $colComisaria1 = 2;
+    $filComisaria2 = 2;
+    $colComisaria2 = 4;
+
+    // Si no nos pasan un mapa, creamos uno vacío (4 filas x 5 columnas)
+    if ($mapa === null) {
+        $mapa = array_fill(0, 4, array_fill(0, 5, "---"));
+        $mapa[$filComisaria1][$colComisaria1] = "comis";
+        $mapa[$filComisaria2][$colComisaria2] = "comis";
+    }
+
+    // 1. Posición fuera del mapa
+    if ($fila < 0 || $fila > 3 || $columna < 0 || $columna > 4) {
+        echo "posicion fuera del mapa";
+        return $mapa;
+    }
+
+    // 2. Comisaría
+    if ($mapa[$fila][$columna] === "comis") {
+        echo "en una comisaria";
+        return $mapa;
+    }
+
+    // 3. Garaje ocupado
+    if ($mapa[$fila][$columna] !== "---") {
+        echo "el garaje esta ocupado";
+        return $mapa;
+    }
+
+    // 4. Buscar el equipo
+    $conexion = conexionPDO();
+    $sql = "SELECT codigo, piloto_principal, copiloto FROM equipos WHERE codigo = :codigo";
+    $sentencia = $conexion->prepare($sql);
+    $sentencia->bindParam(":codigo", $codigo, PDO::PARAM_INT);
+    $sentencia->execute();
+    $equipo = $sentencia->fetch(PDO::FETCH_ASSOC);
+
+    if (!$equipo) {
+        echo "el equipo no esta inscrito";
+        return $mapa;
+    }
+
+    // 5. Colocar el equipo
+    $mapa[$fila][$columna] = nombreEnClave($equipo["piloto_principal"])
+        . "&"
+        . nombreEnClave($equipo["copiloto"]);
+
+    return $mapa;
 }
 ?>

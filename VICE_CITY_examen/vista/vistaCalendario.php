@@ -44,6 +44,58 @@
                 } ?>
             </table>
 
+            <br>
+            <!------------------------------------->
+            <form action=" vistaCalendario.php" method="get">
+
+                <label for="fila"> fila</label>
+                <input type="text" id="fila" name="fila">
+                <br>
+                <label for="columna"> columna</label>
+                <input type="text" id="columna" name="columna">
+                <br>
+                <label for="codigo"> codigo</label>
+                <input type="text" id="codigo" name="codigo">
+                <br>
+                <button type="submit">aceptar</button>
+            </form>
+            <br>
+            <table border="1">
+
+                <?php
+                $fila = "";
+                if (isset($_GET["fila"])) {
+                    $fila = $_GET["fila"];
+                }
+                $columna = "";
+                if (isset($_GET["columna"])) {
+                    $columna = $_GET["columna"];
+                }
+                $codigo = "";
+                if (isset($_GET["codigo"])) {
+                    $codigo = $_GET["codigo"];
+                }
+                 $listaCarreras = [];
+                $listaCarreras = garajeMapa($fila, $columna, $codigo);
+                if ($listaCarreras != null) {
+
+                    for ($i = 0; $i < 4; $i++) {
+                        ?>
+                <tr>
+                    <?php for ($j = 0; $j < 5; $j++) {
+                        ?>
+                    <td>
+                        <?= $listaCarreras[$i][$j] ?>
+                    </td>
+                    <?php }
+                    ?>
+                </tr>
+                <?php
+                    }
+                } ?>
+            </table>
+
+        </main>
         </main>
 
     </body>
