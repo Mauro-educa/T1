@@ -11,7 +11,7 @@ if (empty($codigo)) {
 	exit;
 }
 include "../../../seguridad/tema04/datosBD.php";
-$canal = @mysqli_connect(IP, USUARIO, CLAVE, BD);
+$canal=@mysqli_connect(IP,"root","",BD);
 if (!$canal) {
 	echo "Ha ocurrido el error: " . mysqli_connect_errno() . " " . mysqli_connect_error() . "<br />";
 	exit;

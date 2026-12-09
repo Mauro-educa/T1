@@ -3,7 +3,7 @@
 function conexionPDO()
 {
 
-    $dsn = 'mysql:dbname=vice_city;host=127.0.0.1;port=3307';
+    $dsn = 'mysql:dbname=vice_city;host=127.0.0.1;';
     $usuario = 'vice_city';
     $contraseña = 'carreras2027';
     echo "conexion";

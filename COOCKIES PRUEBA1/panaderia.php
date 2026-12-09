@@ -1,15 +1,16 @@
 <?php
 
-
+$valor=0;
 
 if (isset($_COOKIE['galleta'])) {
-	$galleta = $_COOKIE['galleta'];
-	$galleta = intval($galleta);+
-	$galleta++;
-	setcookie("galleta", $galleta, time() + 60);
+	$valor = $_COOKIE['galleta'];
+	// echo gettype($galleta);
+	
+	$valor++;
+	setcookie("galleta", $valor, time() + 60);
 	
 } else {
-	$valor = 1;
+	
 	setcookie("galleta", $valor,time() + 60 );
 }
 ?>
@@ -101,7 +102,7 @@ if (isset($_COOKIE['galleta'])) {
 	<section>
 		<p>
 			<?php
-				echo $_COOKIE["galleta"];
+				echo $valor;
 			?>
 		</p>
 		<article>

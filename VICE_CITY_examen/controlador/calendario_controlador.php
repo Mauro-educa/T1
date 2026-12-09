@@ -30,6 +30,22 @@ function insertarCarrera()
     $fecha = "";
     if (isset($_GET["fecha"])) {
         $fecha = $_GET["fecha"];
+        $conexion = conexionPDO();
+        $sql = " SELECT fecha from carreras GROUP BY barrio";
+        $sentencia = $conexion->prepare($sql);
+        $sentencia->execute();
+        $fechasConsultadas = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+
+        foreach ($fechasConsultadas as $fechaConsultada) {
+            $fechaCarrera = new DateTime($fechaConsultada["fecha"]);
+
+            if ($fechaCarrera == $fecha) {
+                echo $fechaConsultada["fecha"].": es la misma fecha<br>";
+                die();
+            }
+        }
+    } else {
+        $fechaInicial = new DateTime('2027-1-1');
     }
     $conexion = conexionPDO();
     $sql = " INSERT INTO carreras (nombre, barrio, fecha) VALUES
