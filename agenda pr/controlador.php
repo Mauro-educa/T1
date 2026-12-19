@@ -2,19 +2,19 @@
 include_once "validador.php";
 
 if (isset($_GET["accion"])) {
-$nombre = "";
-if (isset($_GET["nombre"])) {
-    $nombre = $_GET["nombre"];
-}
-$telefono = "";
-if (isset($_GET["telefono"])) {
-    $telefono = $_GET["telefono"];
-}
+    $nombre = "";
+    if (isset($_GET["nombre"])) {
+        $nombre = $_GET["nombre"];
 
-validarNombreTelefono($nombre, $telefono);
 
+        $telefono = "";
+        if (isset($_GET["telefono"])) {
+            $telefono = $_GET["telefono"];
+
+            validarNombreTelefono($nombre, $telefono);
+        }
+    }
 }
-
 
 function conexionPDO()
 {
@@ -54,13 +54,35 @@ function mostrarContactos()
     $resultados = $sentencia->fetchAll(PDO::FETCH_ASSOC);
     return $resultados;
 }
+function mostrarContacto($nombre)
+{
+    $conexion = conexionPDO();
+    $sql = " SELECT nombre, telefono from contactos where nombre like :nombre";
+    $sentencia = $conexion->prepare($sql);
+    $sentencia->bindParam(":nombre", $nombre, PDO::PARAM_STR);
+    $sentencia->execute();
+    $resultado = $sentencia->fetch(PDO::FETCH_ASSOC);
 
 
+    return $resultado;
+}
+function crearCookie($nombreBuscado)
+{
+    if (isset($nombreBuscado) && $nombreBuscado !== "") {
+        $valor = 0;
+        if (isset($_COOKIE["contactoBuscado"][$nombreBuscado])) {
+            $valor = intval( $_COOKIE["contactoBuscado"][$nombreBuscado] )+ 1;
+        }
+        setcookie("contactoBuscado[$nombreBuscado]", $valor, 0);
+        // Para que esté disponible en esta misma petición:
+        $_COOKIE["contactoBuscado"][$nombreBuscado] = $valor;
+    }
+}
 function eliminarContacto($nombre)
 {
 
     $conexion = conexionPDO();
-    $sql = " delete from contactos where nombre like :nombre ";
+    $sql = " delete from contactos where nombre 0like :nombre ";
     $sentencia = $conexion->prepare($sql);
     $sentencia->bindParam(":nombre", $nombre, PDO::PARAM_STR);
     $sentencia->execute();
@@ -81,4 +103,6 @@ function actualizarContacto($nombre, $telefono)
 
     return $resultados;
 }
+
+
 ?>
