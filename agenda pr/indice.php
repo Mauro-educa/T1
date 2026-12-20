@@ -52,7 +52,7 @@ if (isset($_GET["nombreBuscado"])) {
 
 
 
-    <form action="indice.php" method="get">
+    <form action="controlador.php" method="get">
         <label for="nombreBuscado">nombreBuscado:<br>
             <input type="text" id="nombreBuscado" name="nombreBuscado">
         </label>
@@ -67,24 +67,9 @@ if (isset($_GET["nombreBuscado"])) {
         <th>nombre</th>
         <th>telefono</th>
         <?php
-        $contacto = mostrarContacto($nombreBuscado);
 
-        if ($contacto != null) {
-            crearCookie($nombreBuscado);
-            ?>
-            <tr>
-                <td><?= $contacto["nombre"] ?></td>
-                <td><?= $contacto["telefono"] ?></td>
-            </tr>
-
-        <?php } ?>
-    </table>
-    <table>
-        <th>nombre</th>
-        <th>telefono</th>
-        <?php
         if (isset($_COOKIE["contactoBuscado"]) && is_array($_COOKIE["contactoBuscado"])) {
-            foreach ($_COOKIE["contactoBuscado"] as $nombreBuscado => $veces) {
+            foreach (arrFrecuentes() as $nombreBuscado => $veces) {
                 $contacto = mostrarContacto($nombreBuscado);
                 if ($contacto != null) { ?>
                     <tr>

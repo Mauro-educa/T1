@@ -2,17 +2,37 @@
 include_once "validador.php";
 
 if (isset($_GET["accion"])) {
-    $nombre = "";
-    if (isset($_GET["nombre"])) {
-        $nombre = $_GET["nombre"];
+
+    switch ($_GET["accion"]) {
+        case "mostrarContacto":
+            $nombreBuscado = "";
+            if (isset($_GET["nombreBuscado"])) {
+                $nombreBuscado = $_GET["nombreBuscado"];
+                crearCookie($nombreBuscado);
 
 
-        $telefono = "";
-        if (isset($_GET["telefono"])) {
-            $telefono = $_GET["telefono"];
+            }
+            header("Location: indice.php");
+            break;
 
-            validarNombreTelefono($nombre, $telefono);
-        }
+        case "insertarContacto":
+
+
+            $nombre = "";
+            if (isset($_GET["nombre"])) {
+                $nombre = $_GET["nombre"];
+
+
+                $telefono = "";
+                if (isset($_GET["telefono"])) {
+                    $telefono = $_GET["telefono"];
+
+                    validarNombreTelefono($nombre, $telefono);
+                }
+            }
+            header("Location: indice.php");
+
+            break;
     }
 }
 
@@ -71,12 +91,27 @@ function crearCookie($nombreBuscado)
     if (isset($nombreBuscado) && $nombreBuscado !== "") {
         $valor = 0;
         if (isset($_COOKIE["contactoBuscado"][$nombreBuscado])) {
-            $valor = intval( $_COOKIE["contactoBuscado"][$nombreBuscado] )+ 1;
+            $valor = intval($_COOKIE["contactoBuscado"][$nombreBuscado]) + 1;
         }
         setcookie("contactoBuscado[$nombreBuscado]", $valor, 0);
         // Para que esté disponible en esta misma petición:
         $_COOKIE["contactoBuscado"][$nombreBuscado] = $valor;
+
     }
+}
+
+function arrFrecuentes()
+{
+            $arrayFrecuentes = [];
+
+        foreach ($_COOKIE["contactoBuscado"] as $nombre=>$veces) {
+           $arrayFrecuentes[$nombre]=$veces;
+
+        }
+        arsort($arrayFrecuentes);
+
+        
+    return array_slice($arrayFrecuentes, 0, 5);
 }
 function eliminarContacto($nombre)
 {
